@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Receipt | Les Fleurs d'Anthea</title>
+    <link rel="stylesheet" href="design/style.css">
+</head>
+
+<body>
+
+<div class="receipt-container">
+
+    <h1 class="brand">Les Fleurs d'Anthea</h1>
+    <h2 class="title">ORDER RECEIPT</h2>
+
+    <div class="shop-info">
+        Fresh Flowers for Every Occasion<br>
+        +639876453678<br>
+        lesfleursanthea@gmail.com
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="customer-info">
+        <p id="customer"></p>
+        <p id="address"></p>
+        <p id="phone"></p>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="section-title">YOUR ORDER</p>
+
+    <div id="order-items" class="order-items"></div>
+
+    <div class="divider"></div>
+
+    <div class="total">
+        <span>TOTAL</span>
+        <span id="total"></span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="thank-you">
+        Thank you for shopping with us!<br>
+        We hope you enjoy your flowers.
+    </div>
+
+    <div class="receipt-actions">
+        <button onclick="finishOrder()" class="btn-primary">
+            Finish
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+    
+    const params = new URLSearchParams(window.location.search);
+
+    const name = params.get("name");
+    const address = params.get("address");
+    const phone = params.get("phone");
+
+    document.getElementById("customer").innerHTML =
+        "Name: " + name;
+
+    document.getElementById("address").innerHTML =
+        "Address: " + address;
+
+    document.getElementById("phone").innerHTML =
+        "Contact: " + phone;
+
+
+    
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let container = document.getElementById("order-items");
+    let total = 0;
+
+    if (cart.length === 0) {
+
+        container.innerHTML = "<p>No items found.</p>";
+
+    } else {
+
+        cart.forEach(item => {
+
+            total += Number(item.price);
+
+            container.innerHTML += `
+                <div class="order-item">
+                    <span class="item-name">
+                        ${item.name}
+                    </span>
+
+                    <span class="item-price">
+                        ₱${Number(item.price).toLocaleString()}
+                    </span>
+                </div>
+            `;
+
+        });
+
+    }
+
+    document.getElementById("total").innerHTML =
+        "₱" + total.toLocaleString();
+
+
+    
+    function finishOrder() {
+
+        localStorage.removeItem("cart");
+
+        alert("Order placed successfully!");
+
+        window.location.href = "1.html";
+    }
+
+</script>
+
+</body>
+</html>
